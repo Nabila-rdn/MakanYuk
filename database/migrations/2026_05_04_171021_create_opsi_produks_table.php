@@ -14,7 +14,7 @@ return new class extends Migration
     Schema::create('opsi_produk', function (Blueprint $table) {
         $table->id();
         $table->foreignId('id_produk')->constrained('produk', 'id_produk')->onDelete('cascade');
-        $table->string('nama_opsi'); // Contoh: Ekstra Keju, Coklat Lumer
+        $table->string('nama_opsi');
         $table->integer('harga_opsi');
         $table->timestamps();
     });

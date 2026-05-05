@@ -11,7 +11,6 @@ class ReservasiController extends Controller
 
     public function store(Request $request)
     {
-        // 1. Validasi inputannya dulu ya sayang
         $request->validate([
             'tanggal_reservasi' => 'required|date|after_or_equal:today',
             'jam_reservasi'     => 'required',
@@ -19,7 +18,6 @@ class ReservasiController extends Controller
             'catatan'           => 'nullable|string',
         ]);
 
-        // 2. Simpan ke database sesuai fillable di model
         Reservasi::create([
             'id_pengguna'       => Auth::id(),
             'tanggal_reservasi' => $request->tanggal_reservasi,

@@ -15,13 +15,11 @@ class Pesanan extends Model
         'metode_pembayaran', 'status_pembayaran', 'status_pesanan'
     ];
 
-    // Relasi: Satu pesanan punya banyak detail
     public function detail()
     {
         return $this->hasMany(DetailPesanan::class, 'id_pesanan');
     }
 
-    // Relasi: Pesanan dimiliki oleh satu User
     public function user()
     {
         return $this->belongsTo(User::class, 'id_pengguna');

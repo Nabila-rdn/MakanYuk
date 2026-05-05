@@ -13,8 +13,6 @@ class UlasanController extends Controller
         'komentar'  => 'required|string|min:5',
     ]);
 
-    // Pakai Auth facade (tambahkan use Illuminate\Support\Facades\Auth; di atas)
-    // Atau ambil langsung dari $request->user()
     $userId = $request->user()->id;
 
     \App\Models\Ulasan::create([

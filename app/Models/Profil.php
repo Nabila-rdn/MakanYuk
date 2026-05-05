@@ -16,7 +16,6 @@ class Profil extends Model
         'bio'
     ];
 
-    // Relasi balik ke User
     public function user()
     {
         return $this->belongsTo(User::class, 'id_pengguna');

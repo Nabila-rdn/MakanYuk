@@ -25,7 +25,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::get('/dashboard/pesanan/{id}', function ($id) {
-    // Ambil detail pesanan beserta data produknya
+
     $pesanan = \App\Models\Pesanan::with('detail.produk')
                 ->where('id_pengguna', Auth::id())
                 ->where('id_pesanan', $id)
@@ -35,7 +35,7 @@ Route::get('/dashboard/pesanan/{id}', function ($id) {
 })->middleware(['auth'])->name('pesanan.detail');
 
 Route::get('/dashboard', function () {
-    // Ambil data pesanan user yang sedang login
+
     $pesanan = Pesanan::where('id_pengguna', Auth::id())
                       ->orderBy('created_at', 'desc')
                       ->get();

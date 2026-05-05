@@ -15,11 +15,11 @@ class Produk extends Model
     protected $fillable = [
         'id_kategori',
         'nama_produk',
-        'slug',        // <--- TAMBAHKAN INI SAYANG
+        'slug',
         'harga',
         'deskripsi',
         'foto',
-        'status'       // <--- TAMBAHKAN INI JUGA
+        'status'
     ];
 
     // Relasi ke kategori
@@ -28,13 +28,12 @@ class Produk extends Model
         return $this->belongsTo(Kategori::class, 'id_kategori');
     }
 
-    // Relasi ke ukuran (jika ada)
     public function ukurans()
     {
         return $this->hasMany(UkuranProduk::class, 'id_produk');
     }
 
-    // Relasi ke opsi/topping (jika ada)
+
     public function opsis()
     {
         return $this->hasMany(OpsiProduk::class, 'id_produk');

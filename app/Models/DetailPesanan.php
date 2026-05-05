@@ -14,13 +14,13 @@ class DetailPesanan extends Model
         'harga_satuan', 'jumlah', 'info_ukuran', 'info_opsi'
     ];
 
-    // Relasi: Detail ini milik sebuah Pesanan
+
     public function pesanan()
     {
         return $this->belongsTo(Pesanan::class, 'id_pesanan');
     }
 
-    // Relasi: Detail ini merujuk ke satu Produk
+
     public function produk()
     {
         return $this->belongsTo(Produk::class, 'id_produk');

@@ -15,7 +15,7 @@ return new class extends Migration
         $table->id('id_ulasan');
         $table->foreignId('id_pengguna')->constrained('users');
         $table->foreignId('id_produk')->constrained('produk', 'id_produk');
-        $table->integer('rating')->default(5); // Skala 1-5
+        $table->integer('rating')->default(5);
         $table->text('komentar')->nullable();
         $table->timestamps();
     });

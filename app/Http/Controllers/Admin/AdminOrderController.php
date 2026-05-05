@@ -23,6 +23,6 @@ class AdminOrderController extends Controller
             'status_pembayaran' => $request->status_pembayaran
         ]);
 
-        return back()->with('success', 'Status pesanan berhasil diperbarui ya sayang! ❤️');
+        return back()->with('success', 'Status pesanan berhasil diperbarui!');
     }
 }

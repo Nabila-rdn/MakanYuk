@@ -14,8 +14,8 @@ return new class extends Migration
     Schema::create('ukuran_produk', function (Blueprint $table) {
         $table->id();
         $table->foreignId('id_produk')->constrained('produk', 'id_produk')->onDelete('cascade');
-        $table->string('nama_ukuran'); // Contoh: S, M, L atau Reguler, Large
-        $table->integer('tambahan_harga')->default(0); // Harga tambahan untuk ukuran ini
+        $table->string('nama_ukuran');
+        $table->integer('tambahan_harga')->default(0);
         $table->timestamps();
     });
 }

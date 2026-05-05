@@ -49,10 +49,9 @@ class CartController extends Controller
                   ->first();
 
     if (!$kupon) {
-        return back()->with('error', 'Kupon tidak valid atau sudah habis, sayang! 😢');
+        return back()->with('error', 'Kupon tidak valid atau sudah habis.');
     }
 
-    // Simpan info kupon ke dalam Session agar harga total bisa terpotong
     session(['diskon' => [
         'kode' => $kupon->kode_kupon,
         'nilai' => $kupon->nilai,
